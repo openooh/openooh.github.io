@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenOOH</title>
+  <meta name="description" content="Open standards for Programmatic OOH">
+  <script>
+    // Theme follows the system light / dark setting, set before first paint and kept in step
+    (function () {
+      var mq = matchMedia('(prefers-color-scheme: dark)');
+      var set = function () { document.documentElement.setAttribute('data-theme', mq.matches ? 'dark' : 'light'); };
+      set();
+      mq.addEventListener('change', function () { set(); if (window.renderMermaid) renderMermaid(true); });
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="openooh.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script src="openooh.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"></script>
+  <!-- Cookieless analytics (GoatCounter). Page views are sent from openooh.js, as pages change -->
+  <script data-goatcounter="https://openooh.goatcounter.com/count"
+          data-goatcounter-settings='{"no_onload": true}'
+          async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
